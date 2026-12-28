@@ -41,7 +41,7 @@ nav button[aria-selected=true]{border-color:var(--tinta)}
 .asta:focus-visible{outline-color:var(--tinta);outline-offset:-3px}
 .bandera{display:block;width:48px;height:32px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px light-dark(#1d153826,#ffffff26)}
 @media(prefers-reduced-motion:no-preference){
-.izar .bandera{animation:izar .9s cubic-bezier(.2,.7,.2,1) calc(var(--n)*70ms) backwards}
+.izar .bandera,.pasos .tela{animation:izar .9s cubic-bezier(.2,.7,.2,1) calc(var(--n)*70ms) backwards}
 #detalle[open]{animation:entrar .22s ease-out}}
 @keyframes izar{from{transform:translateY(62%)}}
 @keyframes entrar{from{transform:translateX(48px);opacity:0}}
@@ -104,12 +104,36 @@ main{padding-block:24px 64px}
 .f{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
 .f .dato{display:block;line-height:1.35}.f a{min-height:44px;display:flex;align-items:center;font-size:15px}
 .falla{color:var(--urge);font-weight:600}
-.guia{max-width:1000px;margin:0;padding:0;list-style:none;counter-reset:paso}
-.guia>li{display:grid;grid-template-columns:44px minmax(0,250px) minmax(0,1fr);gap:0 20px;padding:26px 0;border-top:1px solid var(--linea);counter-increment:paso}
-.guia>li:first-child{border-top:0;padding-top:8px}.guia>li::before{content:counter(paso);font-size:34px;line-height:1;font-weight:800;color:var(--accion)}
-.guia h2{font-size:22px;font-weight:700}.guia p+p,.guia p+dl,.guia dl+p,.guia p+.boton{margin-top:12px}
-.guia dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px 18px;margin:0}.guia dt{color:var(--tinta);font-weight:600}.guia .boton{width:max-content}
-.guia .rotulos span{justify-self:start}
+/* Cómo usar: los pasos ocupan las astas del encabezado, con el control real en lugar de la bandera. */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,40px);list-style:none;margin-block:0;padding:26px 0 0}
+.pasos li{position:relative;padding:8px 0 28px}
+.pasos li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:5px 5px 0 0;background:var(--tinta)}
+.tela{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:clamp(104px,11vw,140px);margin-left:5px;padding:10px;background:var(--papel);text-align:center;line-height:1.2}
+.tela.b{background:var(--accion)}.tela.c{background:var(--tinta)}
+.tela>*{max-width:100%}.tela .campo-m{width:min(190px,100%);padding:11px 12px;border-radius:6px;background:var(--papel);text-align:left}
+.tela .titulo-m{font-size:20px;font-weight:700;text-decoration:underline;text-decoration-color:var(--accion);text-decoration-thickness:2px;text-underline-offset:4px}
+.tela .marca-m{padding:11px 16px;border-radius:6px;background:var(--si);color:var(--sobre);font-weight:700}
+.pasos h2{margin:14px 0 4px;font-size:24px;font-weight:700;font-stretch:112%;letter-spacing:-.01em}.pasos h2,.pasos p{padding-left:15px}.pasos p{text-wrap:pretty}
+.guia section+section{margin-top:56px}.guia .grupo{margin-top:12px}.guia .entrada{max-width:68ch;margin-bottom:22px;text-wrap:pretty}
+.lectura{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
+.muestra{display:grid;gap:14px;padding:24px;border-radius:6px;background:var(--tinte)}
+.muestra .bandera{width:72px;height:48px;background:linear-gradient(90deg,#43309c 33.4%,#fff 33.4% 66.7%,#c5b6f2 66.7%)}
+.muestra [data-n]{display:flex;align-items:center;gap:10px;margin:-5px -8px;padding:5px 8px;border-radius:6px}
+.muestra .tit{font-size:23px;font-weight:700;line-height:1.15;text-decoration:underline;text-decoration-color:var(--suave);text-decoration-thickness:2px;text-underline-offset:4px}
+.muestra .mes{font-size:18px;font-weight:700}.muestra .par{display:flex;flex-wrap:wrap;gap:10px 18px}.muestra .dias{font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.muestra .rotulos{gap:6px 8px}.muestra .boton,.muestra .tira{flex:1}.muestra .tira{background:var(--papel)}
+.muestra .tira span{flex:1 1 auto;padding:10px 6px;font-size:14px;font-stretch:84%;font-weight:500;text-align:center;white-space:nowrap}.muestra .tira span+span{border-left:1px solid var(--linea)}
+.muestra .i{top:0;margin:0;display:grid;place-items:center;flex:none}
+.num{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accion);color:var(--sobre);font-size:14px;line-height:1;font-weight:700}
+.muestra .num{margin-left:auto}.muestra .par .num{margin-left:0}
+.claves{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px 28px;list-style:none;margin:0;padding:0}
+.claves li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;align-content:start;padding:8px;border-radius:6px}.claves strong{display:block}
+.guia [data-n].toca{box-shadow:0 0 0 2px var(--accion)}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px 40px}
+.catalogo .abrir{font-size:17px;font-weight:600;min-height:32px}.catalogo strong{display:inline-block;padding:5px 0;font-size:17px;font-weight:600;line-height:1.3}.catalogo small{font-size:15px;color:var(--suave);margin-left:8px;white-space:nowrap}
+.catalogo.de-tipo{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.catalogo+h3{margin:34px 0 14px}.guia h3{font-size:19px;font-weight:700;margin-bottom:12px}
+.dudas{max-width:820px}.dudas details{border-top:1px solid var(--linea)}.dudas summary{padding:14px 0 14px 18px;text-indent:-18px;font-size:17px;font-weight:600;cursor:pointer}.dudas summary:hover{color:var(--accion)}
+.dudas p{max-width:68ch;padding:0 0 18px 18px;text-wrap:pretty}
 .vacio{padding:48px 0;max-width:46ch;color:var(--suave)}
 footer{background:var(--tinte);padding-block:26px 34px;font-size:15px}footer p{margin-bottom:8px}
 
@@ -127,14 +151,16 @@ dt{color:var(--suave)}dd{margin:0;overflow-wrap:anywhere}dd span{display:block;c
 #detalle h3{font-size:22px;font-weight:700;margin:36px 0 6px}#copiar{margin:14px 0 20px}
 .integro{max-width:72ch;overflow-wrap:anywhere}.integro p+p{margin-top:10px}.integro .punto{padding-left:1em;text-indent:-1em}.integro .punto+.punto{margin-top:4px}
 
-@media(max-width:1020px){.filtros{grid-template-columns:repeat(3,minmax(0,1fr))}.c-q{grid-column:1/3}
+@media(max-width:1020px){.claves{grid-template:none/minmax(0,1fr);grid-auto-flow:row;gap:4px}.lectura{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:repeat(3,minmax(0,1fr))}.c-q{grid-column:1/3}
 .renglones .v{grid-template-columns:48px minmax(0,1fr) 250px;gap:0 18px}.renglones .bandera{grid-row:1/3}.renglones .info{grid-row:1/3;grid-column:2}.renglones .plazo,.renglones .acc{grid-column:3}.renglones .plazo{margin-bottom:12px}}
 @media(max-width:720px){.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.c-q,.c-pais{grid-column:1/-1}
 nav{gap:0 18px}nav button{font-stretch:88%}.vista{margin-left:0;width:100%}
 .renglones .v{grid-template-columns:40px minmax(0,1fr);gap:0 14px}.renglones .bandera{width:40px;height:26.700px;grid-row:1}
 .renglones .info{grid-row:1}.renglones .plazo,.renglones .acc{grid-column:2}.renglones .plazo{margin:12px 0}
 .renglones .plazo b{font-size:23px}.renglones .sueldo .i{top:-.1em}.renglones .plazo .globo{max-width:100%}
-.guia>li{grid-template-columns:32px minmax(0,1fr);gap:10px 12px}.guia>li>div{grid-column:1/-1}.guia dl{grid-template-columns:minmax(0,1fr);gap:0}.guia dd{margin-bottom:10px}
+.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{display:grid;grid-template-columns:142px minmax(0,1fr);padding:0 0 22px}.pasos li:first-child{padding-top:8px}.pasos li+li::before{border-radius:0}
+.tela{height:92px;grid-row:1/3;font-size:14px}.tela .campo-m{padding:9px 10px}.tela .titulo-m{font-size:16px}.tela .boton,.tela .marca-m{min-height:0;padding:9px 11px;font-size:14px}.pasos h2{margin:0 0 2px;font-size:21px}
+.lectura,.claves{grid-template:none/minmax(0,1fr)}.claves{grid-auto-flow:row;gap:4px}.claves li{margin-inline:-8px}.muestra{padding:18px}.guia section+section{margin-top:44px}
 /* Dos por renglón: las marcas se ponen desde los detalles y aquí solo se ve la que ya tenga. */
 .compacta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compacta .v{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:8px}
 .compacta .plazo b{display:block;margin:0 0 2px}.compacta .tira button[aria-pressed=false],.compacta .acc:not(:has([aria-pressed=true])){display:none}
@@ -150,6 +176,12 @@ nav{gap:0 18px}nav button{font-stretch:88%}.vista{margin-left:0;width:100%}
 <button role="tab" data-t="abiertas">Abiertas</button><button role="tab" data-t="marcadas">Mis marcas</button><button role="tab" data-t="historial">Historial</button><button role="tab" data-t="embajadas">Embajadas</button><button role="tab" data-t="guia">Cómo usar</button>
 </nav>
 <div class="astas" id="astas" role="group" aria-label="Embajadas con vacantes abiertas"></div>
+<ol class="pasos" id="pasos" hidden>
+<li style="--n:0"><div class="tela b" aria-hidden="true"><span class="campo-m">asistente</span></div><h2>Encuentra</h2><p>Escribe una palabra, usa los filtros o toca la bandera de una embajada.</p></li>
+<li style="--n:1"><div class="tela" aria-hidden="true"><span class="titulo-m">Asistente de prensa</span></div><h2>Abre</h2><p>Presiona el nombre del puesto para ver sus datos y el texto íntegro.</p></li>
+<li style="--n:2"><div class="tela c" aria-hidden="true"><span class="marca-m">Me interesa</span></div><h2>Marca</h2><p>Guarda las que te gusten. Las encuentras después en “Mis marcas”.</p></li>
+<li style="--n:3"><div class="tela" aria-hidden="true"><span class="boton fuerte">Página oficial</span></div><h2>Postula</h2><p>Hazlo en el sitio de la embajada. Aquí no se reciben solicitudes.</p></li>
+</ol>
 </header>
 <main class="banda">
 <div>
@@ -289,32 +321,33 @@ const acomodar=e=>{const b=e.target.closest?.('#panel-filtros .i');if(!b)return;
   const g=b.nextElementSibling,an=document.documentElement.clientWidth,w=Math.min(b.closest('[data-a=area]')?460:340,an-32);
   g.style.cssText=`width:${w}px;max-width:none;left:${Math.min(0,an-16-w-b.closest('[data-a]').getBoundingClientRect().left)}px`};
 for(const t of['pointerover','focusin','click'])$('panel-filtros').addEventListener(t,acomodar,true);
-const lista=l=>`<dl>${l.map(([t,x])=>`<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>`;
-const guia=()=>`<ol class="guia">${[
-  ['Mira qué hay abierto',`<p>En “Abiertas” están las vacantes vigentes: primero las de Ciudad de México y luego las de otras ciudades, ordenadas por la fecha en que cierran. Las que no publican fecha van al final.</p>
-<p>Toca una bandera para ver solo las vacantes de esa embajada. Tócala otra vez para volver a verlas todas.</p>
-<p>Con “Lista” ves más datos de cada vacante. Con “Compacta” caben más en la pantalla.</p>`],
-  ['Filtra lo que te interesa',`<p>Puedes combinar varios filtros. También funcionan en “Mis marcas” y en “Historial”. Para empezar de nuevo, presiona “Quitar filtros”.</p>
-${lista(Object.entries(AYUDA).filter(([k])=>k!=='area'&&k!=='tipo').map(([,[t,f]])=>[t,f().map(([a,x])=>(a?`${esc(a)}: `:'')+esc(x)).join(' ')]))}
-<p><strong>Áreas.</strong> El programa asigna una según las palabras del título o la oficina, así que puede equivocarse.</p>${lista(Object.entries(AREAS).map(([t,x])=>[t,mayus(x)]))}
-<p><strong>Contratos.</strong></p>${lista(Object.entries(TIPOS).map(([t,x])=>[mayus(t),mayus(x)]))}`],
-  ['Entiende cada vacante',`${lista([
-    ['Plazo','Dice cuántos días faltan para el cierre. Se pone en rojo cuando quedan tres o menos. “Cierre estimado” significa que se calculó a partir de un plazo en días hábiles.'],
-    ['Sueldo','Siempre aparece por mes. Si el aviso lo da por año o por hora, el programa lo calcula.'],
-    ['La “i”','Pasa el cursor o tócala para ver cómo se calculó un sueldo o por qué falta un dato. Que algo no aparezca no quiere decir que la embajada no lo haya publicado: puede estar en un PDF o una imagen.'],
-    ['<span class="rotulos"><span class="nueva">Nueva</span></span>','El programa la encontró en los últimos días.'],
-    ['<span class="rotulos"><span class="dest">Área destacada</span></span>','Política, economía, prensa o cooperación.'],
-    ['<span class="rotulos"><span class="rest">Restringida</span></span>','No es para todo público. El rótulo dice quién puede postular.']])}`],
-  ['Abre los detalles',`<p>Presiona el nombre del puesto para ver sus datos y el texto íntegro del aviso, que puedes copiar. Si el aviso es una imagen o un PDF que no se pudo leer, ahí mismo te lo indica.</p>
-<p>Los títulos en otros idiomas se traducen automáticamente, salvo los que están en inglés. El texto íntegro se deja en su idioma original.</p>`],
-  ['Marca y da seguimiento',`${lista([['Me interesa','La guarda en “Mis marcas” para que la encuentres rápido.'],['Ya postulé','Te ayuda a recordar a cuáles ya te postulaste.'],['Descartada','La quita de “Abiertas”.']])}
-<p>Presiona la misma marca otra vez para quitarla. En el celular, con la vista compacta, las marcas se ponen desde los detalles.</p>
-<p>Tus marcas se guardan solo en este navegador. Si borras sus datos, se pierden. Para verlas en otro dispositivo, usa “Sincronizar mis marcas entre dispositivos”, al final de la página; necesitas un repositorio privado de GitHub.</p>`],
-  ['Postula en el sitio oficial',`<p>Esta página no recibe solicitudes. Presiona “Página oficial”, confirma los requisitos y la fecha, y sigue las instrucciones de la embajada.</p>`],
-  ['Revisa las que faltan',`<p>La página busca vacantes nuevas aproximadamente cada 10 minutos; algunas embajadas se consultan cada 30 o 60. Si una no se pudo revisar, aparece un aviso arriba de la lista.</p>
-<p>No todas las embajadas se pueden leer de forma automática. En la pestaña “Embajadas” ves cuáles se revisan solas, con la hora de la última revisión, y cuáles conviene que abras tú. En “Historial” quedan las vacantes que ya cerraron.</p>
-<button class="boton fuerte" type="button" data-ir="abiertas">Ver vacantes abiertas</button>`],
-].map(([t,x])=>`<li><h2>${t}</h2><div>${x}</div></li>`).join('')}</ol>`;
+const CLAVES=[['Puesto','Presiónalo para abrir los detalles.'],['Embajada y ciudad','Qué representación contrata y dónde está el trabajo.'],['Sueldo','Se muestra por mes. El signo ≈ indica que el programa lo calculó, por ejemplo a partir de un sueldo anual.'],['La “i”','Explica cómo se calculó un dato o por qué falta. Pasa el cursor o tócala.'],
+  ['Rótulos','“Nueva” se encontró en los últimos días. El morado señala un área destacada. El de borde rojo dice quién puede postular.'],['Plazo','Los días que faltan para el cierre. Se pone en rojo cuando quedan tres o menos.'],['Página oficial','Abre el aviso de la embajada, donde se postula.'],['Tus marcas','Presiona una para ponerla y otra vez para quitarla. “Descartada” quita la vacante de la lista.']];
+const DUDAS=()=>{const solas=D.fuentes.filter(f=>!f.manual).length;return[
+  ['¿Cada cuánto se actualiza?','Aproximadamente cada 10 minutos. Algunas embajadas se consultan cada 30 o 60. La hora de la última actualización está arriba, en “Abiertas”.'],
+  ['¿Por qué no veo una embajada?',`En “Abiertas” solo salen las que tienen vacantes. En la pestaña “Embajadas” están las ${D.fuentes.length}: ${solas} se revisan solas y las demás conviene que las abras tú, porque su sitio no se puede leer de forma automática o no publica empleos.`],
+  ['¿Por qué falta el sueldo o la fecha?','Porque el programa no los encontró. La embajada pudo no publicarlos o ponerlos en un PDF o una imagen. Confírmalo en la página oficial.'],
+  ['¿Las traducciones son confiables?','Son automáticas y solo cubren los títulos que no están en inglés ni en español. Dentro de los detalles está el título original, y el texto íntegro se deja en su idioma.'],
+  ['¿Dónde se guardan mis marcas?','Solo en este navegador. Si borras sus datos, se pierden. Para verlas en otro dispositivo usa “Sincronizar mis marcas entre dispositivos”, al final de la página. Necesitas un repositorio privado de GitHub.'],
+  ['¿Dónde quedan las vacantes que ya cerraron?','En “Historial”. Sirven para saber qué puestos suele abrir cada embajada.']]};
+// Cada opción lleva a sus vacantes abiertas; las que hoy no tienen ninguna solo se explican.
+const catalogo=(id,mapa)=>`<div class="catalogo de-${id}">${Object.entries(mapa).map(([k,x])=>{const n=abiertas.filter(v=>v[id]===k&&marcas[v.id]!=='descartada').length;
+  return`<div>${n?`<button class="abrir" type="button" data-ir="${id}" data-v="${esc(k)}">${esc(mayus(k))}</button><small>${cuantas(n)}</small>`:`<strong>${esc(mayus(k))}</strong><small>ninguna hoy</small>`}<p>${esc(mayus(x))}</p></div>`}).join('')}</div>`;
+const num=n=>`<span class="num">${n}</span>`;
+const guia=()=>`<div class="guia">
+<section><h2 class="grupo">Así se lee una vacante</h2><div class="lectura">
+<div class="muestra" role="img" aria-label="Vacante de ejemplo con ocho partes numeradas, que se explican en la lista siguiente"><span class="bandera"></span>
+<div data-n="1"><span class="tit">Asistente de prensa</span>${num(1)}</div>
+<div data-n="2"><span><strong>País de ejemplo</strong>, embajada en Ciudad de México</span>${num(2)}</div>
+<div class="par"><div data-n="3"><span class="mes">≈ $30,000 MXN al mes</span>${num(3)}</div><div data-n="4"><span class="i">i</span>${num(4)}</div></div>
+<div data-n="5"><span class="rotulos"><span class="nueva">Nueva</span><span class="dest">Prensa y diplomacia pública</span><span class="rest">Solo ciudadanos del país</span></span>${num(5)}</div>
+<div data-n="6"><span class="dias">13 días</span><span class="dato">para el cierre</span>${num(6)}</div>
+<div data-n="7"><span class="boton fuerte">Página oficial</span>${num(7)}</div>
+<div data-n="8"><span class="tira"><span>Me interesa</span><span>Ya postulé</span><span>Descartada</span></span>${num(8)}</div></div>
+<ol class="claves">${CLAVES.map(([t,x],i)=>`<li data-n="${i+1}">${num(i+1)}<div><strong>${t}</strong>${x}</div></li>`).join('')}</ol></div></section>
+<section><h2 class="grupo">Qué hay en cada área</h2><p class="entrada">Presiona una para ver sus vacantes abiertas. El programa asigna el área según las palabras del título o la oficina, así que puede equivocarse.</p>${catalogo('area',AREAS)}
+<h3>Tipos de contrato</h3>${catalogo('tipo',TIPOS)}</section>
+<section><h2 class="grupo">Dudas comunes</h2><div class="dudas">${DUDAS().map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}</div></section></div>`;
 let viendo='',compacta=mem.leer('compacta',false);
 function detalle(id){
   const v=D.vacantes.find(x=>x.id===id),d=$('detalle');if(!v)return;
@@ -362,6 +395,7 @@ function fuentes(){
 const CAMPOS=['q','pais','area','ciudad','oficina','tipo'],CASILLAS=['destacadas','publico','descartadas'];
 function pintar(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const enGuia=tab==='guia';$('astas').hidden=$('avisos').hidden=enGuia;$('pasos').hidden=!enGuia;$('resumen').textContent=enGuia?'Cuatro pasos para ir de la lista a tu solicitud.':RESUMEN;
   ayudas();$('panel-filtros').hidden=tab==='embajadas'||tab==='guia';$('l-desc').hidden=tab!=='abiertas';
   $('limpiar').hidden=!(CAMPOS.some(i=>$(i).value)||CASILLAS.some(i=>$(i).checked));
   $('vista').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===compacta));
@@ -426,15 +460,18 @@ opciones('ciudad','Todas',D.vacantes.map(v=>v.ciudad));opciones('tipo','Todos',D
 const libres=abiertas.filter(v=>!v.restriccion).length,porPais={};
 for(const v of abiertas)porPais[v.pais]=(porPais[v.pais]||0)+1;
 const cuantas=n=>`${n} ${n===1?'vacante':'vacantes'}`;
-$('resumen').textContent=(abiertas.length?`${cuantas(abiertas.length)} con convocatoria abierta, ${libres} para todo público. Toca una bandera para ver solo las de esa embajada.`:'Hoy ninguna embajada tiene vacantes abiertas.')+(D.actualizado?` Actualizado el ${momento(D.actualizado)}.`:'');
+const RESUMEN=(abiertas.length?`${cuantas(abiertas.length)} con convocatoria abierta, ${libres} para todo público. Toca una bandera para ver solo las de esa embajada.`:'Hoy ninguna embajada tiene vacantes abiertas.')+(D.actualizado?` Actualizado el ${momento(D.actualizado)}.`:'');
 $('astas').innerHTML=Object.entries(porPais).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).map(([p,n],i)=>`<button type="button" class="asta" data-p="${esc(p)}" aria-pressed="false" style="--n:${i}">${bandera(p)}<strong>${esc(p)}</strong><span>${cuantas(n)}</span></button>`).join('');
 // Las banderas se izan una sola vez por visita, no en cada recarga automática.
 try{if(!sessionStorage.getItem('izadas')){$('astas').classList.add('izar');sessionStorage.setItem('izadas',1)}}catch{}
 CAMPOS.forEach(i=>$(i).addEventListener('input',pintar));CASILLAS.forEach(i=>$(i).addEventListener('change',pintar));
-$('limpiar').onclick=()=>{CAMPOS.forEach(i=>$(i).value='');CASILLAS.forEach(i=>$(i).checked=false);pintar();$('q').focus()};
+const quitar=()=>{CAMPOS.forEach(i=>$(i).value='');CASILLAS.forEach(i=>$(i).checked=false)};
+$('limpiar').onclick=()=>{quitar();pintar();$('q').focus()};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;pintar()}};
 const pulsar=e=>{const b=e.target.closest('[data-m],.abrir');if(!b)return;const id=b.closest('[data-id]').dataset.id;b.dataset.m?marcar(id,b.dataset.m):detalle(id)};
-$('lista').onclick=e=>{const b=e.target.closest('[data-ir]');if(b){tab=b.dataset.ir;pintar();scrollTo(0,0)}else pulsar(e)};
+$('lista').onclick=e=>{const b=e.target.closest('[data-ir]');if(b){quitar();$(b.dataset.ir).value=b.dataset.v;tab='abiertas';pintar();$('panel-filtros').scrollIntoView();$(b.dataset.ir).focus({preventScroll:true})}else pulsar(e)};
+// En la vacante de ejemplo, cada parte se ilumina junto con su explicación.
+$('lista').addEventListener('pointerover',e=>{const n=e.target.closest('.lectura [data-n]')?.dataset.n;document.querySelectorAll('.lectura [data-n]').forEach(x=>x.classList.toggle('toca',x.dataset.n===n))});
 $('detalle').onclick=e=>{if(e.target===$('detalle')||e.target.closest('.salir'))$('detalle').close();else pulsar(e)};
 $('vista').onclick=e=>{const b=e.target.closest('button');if(b){compacta=b.dataset.v==='1';mem.poner('compacta',compacta);pintar()}};
 $('astas').onclick=e=>{const b=e.target.closest('.asta');if(!b)return;const p=b.dataset.p;$('pais').value=tab==='abiertas'&&$('pais').value===p?'':p;tab='abiertas';pintar()};
