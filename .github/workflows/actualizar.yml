@@ -2,7 +2,7 @@ name: Actualizar vacantes
 
 on:
   schedule:
-    # Cada 10 minutos. Se evita la hora en punto, cuando GitHub retrasa u omite más ejecuciones.
+    # Respaldo: GitHub retrasa u omite estas ejecuciones. Lo normal es que cada una lance la siguiente (abajo).
     - cron: "3-59/10 * * * *"
   workflow_dispatch:
 
@@ -63,3 +63,27 @@ jobs:
           git commit -q -m "Actualiza vacantes"
           git pull -q --rebase
           git push -q
+
+  siguiente:
+    # Espera a que se cumplan 10 minutos y lanza la próxima actualización, aunque esta haya fallado.
+    # Para detenerlo todo: Actions > Actualizar vacantes > "..." > Disable workflow.
+    needs: actualizar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Esperar y lanzar la siguiente
+        run: |
+          inicio=$(date -d "$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)" +%s)
+          falta=$((inicio + 590 - $(date +%s)))
+          [ "$falta" -gt 0 ] && sleep "$falta"
+          for intento in 1 2 3 4 5; do
+            gh workflow run actualizar.yml --ref main && exit 0
+            sleep 20
+          done
+          exit 1
