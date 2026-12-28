@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T13:43-06:00",
+ "actualizado": "2026-12-28T13:46-06:00",
  "fuentes": {
   "acnur": {
    "avisada": false,
@@ -600,14 +600,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "ONU para la Alimentación y la Agricultura",
    "portal": "",
    "seccion": true,
    "siglas": "FAO",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://jobs.fao.org/careersection/fao_external/jobsearch.ftl?lang=es"
   },
   "filipinas": {
@@ -1101,14 +1101,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "Organización para la Cooperación y el Desarrollo Económicos",
    "portal": "",
    "seccion": true,
    "siglas": "OCDE",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://careers.smartrecruiters.com/OECD?search=mexico"
   },
   "oea": {
@@ -1116,14 +1116,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "Organización de los Estados Americanos",
    "portal": "",
    "seccion": true,
    "siglas": "OEA",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://phf.tbe.taleo.net/phf01/ats/careers/v2/searchResults?org=OAS2&cws=39"
   },
   "oim": {
@@ -1131,14 +1131,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "Organización Internacional para las Migraciones",
    "portal": "",
    "seccion": true,
    "siglas": "OIM",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
   },
   "oit": {
@@ -1146,14 +1146,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "Organización Internacional del Trabajo",
    "portal": "",
    "seccion": true,
    "siglas": "OIT",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://jobs.ilo.org/search/?q=mexico"
   },
   "onu": {
@@ -1585,14 +1585,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "ONU para la Educación, la Ciencia y la Cultura",
    "portal": "",
    "seccion": true,
    "siglas": "UNESCO",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://careers.unesco.org/search/?q=mexico"
   },
   "unfpa": {
@@ -1600,14 +1600,14 @@
    "error": "",
    "fallas": 0,
    "grupo": "organismo",
-   "intento": "",
+   "intento": "2026-12-28T13:46-06:00",
    "manual": false,
    "nota": "",
    "pais": "Fondo de Población de la ONU en México",
    "portal": "",
    "seccion": true,
    "siglas": "UNFPA",
-   "ultima_ok": "2026-12-28T13:43-06:00",
+   "ultima_ok": "2026-12-28T13:46-06:00",
    "url": "https://mexico.unfpa.org/es/vacancies"
   },
   "unicef": {
