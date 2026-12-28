@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T10:53-06:00",
+ "actualizado": "2026-12-28T10:59-06:00",
  "fuentes": {
   "alemania": {
    "avisada": false,
@@ -108,12 +108,12 @@
    "avisada": false,
    "error": "",
    "fallas": 0,
-   "intento": "2026-12-28T10:47-06:00",
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Bélgica",
    "seccion": true,
-   "ultima_ok": "2026-12-28T10:47-06:00",
+   "ultima_ok": "2026-12-28T10:59-06:00",
    "url": "https://mexico.diplomatie.belgium.be/es/embajada-y-consulados/embajada-en-mexico/puestos-vacantes"
   },
   "belice": {
@@ -143,12 +143,12 @@
    "avisada": false,
    "error": "",
    "fallas": 0,
-   "intento": "2026-12-28T10:47-06:00",
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Brasil",
    "seccion": true,
-   "ultima_ok": "2026-12-28T10:47-06:00",
+   "ultima_ok": "2026-12-28T10:59-06:00",
    "url": "https://www.gov.br/mre/pt-br/embaixada-mexico"
   },
   "bulgaria": {
@@ -820,9 +820,9 @@
   },
   "portugal": {
    "avisada": false,
-   "error": "",
-   "fallas": 0,
-   "intento": "2026-12-28T10:47-06:00",
+   "error": "HTTP 403 al leer https://mexico.embaixadaportugal.mne.gov.pt/es/la-embajada/noticias",
+   "fallas": 1,
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Portugal",
@@ -834,12 +834,12 @@
    "avisada": false,
    "error": "",
    "fallas": 0,
-   "intento": "2026-12-28T10:48-06:00",
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Quebec",
    "seccion": true,
-   "ultima_ok": "2026-12-28T10:48-06:00",
+   "ultima_ok": "2026-12-28T10:59-06:00",
    "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/relations-internationales/representations/delegation-generale-quebec-mexico/emplois-stages"
   },
   "rumania": {
@@ -902,24 +902,24 @@
    "avisada": false,
    "error": "",
    "fallas": 0,
-   "intento": "2026-12-28T10:48-06:00",
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Sudáfrica",
    "seccion": true,
-   "ultima_ok": "2026-12-28T10:48-06:00",
+   "ultima_ok": "2026-12-28T10:59-06:00",
    "url": "https://dirco.gov.za/mexico/vacancies/"
   },
   "suecia": {
    "avisada": false,
    "error": "",
    "fallas": 0,
-   "intento": "2026-12-28T10:47-06:00",
+   "intento": "2026-12-28T10:59-06:00",
    "manual": false,
    "nota": "",
    "pais": "Suecia",
    "seccion": true,
-   "ultima_ok": "2026-12-28T10:47-06:00",
+   "ultima_ok": "2026-12-28T10:59-06:00",
    "url": "https://www.swedenabroad.se/es/embajada/mexico-mexico-city/actualidad/"
   },
   "suiza": {
