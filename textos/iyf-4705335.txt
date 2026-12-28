@@ -1,0 +1,104 @@
+Apply
+Description
+LOCATION
+Remote/Mexico City, MX
+SUPERVISOR
+COO/Chief of Staff, COO
+ABOUT INTERNATIONAL YOUTH FOUNDATION (IYF®)
+With 36 years of experience creating impact, IYF is a global nonprofit working with urgency to connect young people to economic opportunities that transform lives, businesses, and communities. We believe a job is one of the most powerful development tools available. When young people have the skills, confidence, and opportunity to earn a steady paycheck, the impact extends far beyond employment, strengthening families, communities, and economies. Since our founding, IYF has directly served more than 8 million young people, working alongside hundreds of local partners around the world.
+Our work tackles one of the most persistent challenges facing young people: the transition from education to meaningful employment. IYF brings together young people, employers, educators, governments, funders, and community organizations to make the systems shaping youth employment work better. Together, we build agency, strengthen in-demand technical and life skills, and create inclusive pathways that connect young people to jobs while helping businesses access the talent they need to grow.
+Today, IYF is entering an exciting new chapter. With new leadership, strengthened systems, and a renewed sense of urgency, we are rebuilding for growth and greater influence in a rapidly changing global landscape. Our ambition is clear: unlock the potential of millions more young people and build a future where every young person has the skills, confidence, and agency to realize the future they want.
+PURPOSE OF THE ROLE
+The Technology Enablement & AI Solutions Manager supports IYF’s effective use of technology, automation, and emerging tools across the organization. Working closely with IYF’s Managed Services Provider (MSP), technology vendors, and internal teams, the Manager helps ensure technology services are responsive, reliable, and aligned with organizational needs.
+The person in this role works across departments to identify technology and process challenges, coordinate solutions, improve workflows, and help staff make better use of existing and emerging tools. The Manager will also support IYF’s responsible adoption of artificial intelligence by identifying practical use cases, testing solutions, developing resources, and helping staff use AI tools safely and effectively.
+ESSENTIAL FUNCTIONS
+Technology Operations & Vendor Coordination
+• Manage the day-to-day relationship with IYF’s Managed Services Provider (MSP) and other technology vendors as needed, coordinating priorities, service needs, issue resolution, and follow-up.
+• Provide in-person technology support for IYF’s Mexico City office, assisting with troubleshooting, equipment, system access, and coordination with external providers.
+• Coordinate technology projects, system upgrades, and implementations with internal teams and external partners.
+• Monitor vendor performance, service delivery, cybersecurity, compliance, and technology risks, escalating concerns as appropriate.
+• Ensure technology services effectively support IYF’s global and remote workforce while maintaining relevant systems, processes, and vendor documentation.
+• Establish and monitor key metrics related to technology adoption, service effectiveness, project delivery, and user satisfaction.
+• Provide regular updates and recommendations to organizational leadership.
+Technology Adoption & Staff Enablement
+• Work with teams across IYF to understand technology needs, challenges, and opportunities for improvement.
+• Support effective use of Microsoft 365, collaboration platforms, business applications, and other workplace technologies.
+• Develop and deliver practical training, guides, office hours, and other resources that help staff use technology effectively.
+• Support implementation and adoption of new technology solutions, including stakeholder coordination, testing, communications, training, and follow-up.
+• Gather staff feedback and identify opportunities to improve the technology experience across the organization.
+• Encourage digital learning, experimentation, and continuous improvement.
+• Develop and maintain IYF's technology enablement roadmap in alignment with organizational priorities.
+• Assess organizational technology needs and recommend strategic investments and improvements.
+• Partner with leadership to prioritize technology initiatives, resource allocation, and modernization efforts.
+• Provide recommendations on technology governance, standards, and long-term capabilities.
+Digital Solutions, Automation & AI
+• Identify opportunities to simplify workflows, automate repetitive tasks, and improve how information moves across teams and systems.
+• Support program teams and country offices in identifying technology and AI solutions that can strengthen global program delivery and impact on youth.
+• Develop, configure, or coordinate low-code and no-code solutions using available technology platforms.
+• Prototype and test practical digital solutions in partnership with internal teams.
+• Support IYF’s responsible adoption of artificial intelligence by identifying appropriate use cases and helping teams test AI-enabled tools and workflows.
+• Develop resources and practical guidance to help staff use AI safely, responsibly, and effectively.
+• Stay informed about developments in AI, automation, and workplace technology and share relevant opportunities with colleagues and leadership.
+• Evaluate potential tools and solutions based on organizational need, usability, cost, scalability, security, and risk.
+• Support the development and implementation of organizational AI policies, standards, and responsible use guidelines.
+• Monitor AI-related risks, compliance considerations, and emerging best practices.
+• Advise leadership on opportunities, limitations, and implications of AI technologies.
+Project Management & Cross-Functional Collaboration
+• Coordinate technology and process improvement projects from initial discovery through implementation and adoption.
+• Gather requirements and document business needs in collaboration with staff and technology partners.
+• Develop project plans, track milestones and deliverables, and communicate progress, risks, and decisions to relevant stakeholders.
+• Work across departments and geographies to ensure technology solutions reflect operational needs and user perspectives.
+• Support the implementation of IYF technology policies, standards, and responsible-use practices related to technology, AI, cybersecurity, and data.
+• Translate technical information into clear, accessible language for staff and non-technical stakeholders.
+• Escalate significant technology risks, vendor concerns, investment needs, or policy questions to the appropriate organizational leaders.
+• Model a collaborative, service-oriented, and solutions-focused approach to technology support and improvement.
+• Monitor technology-related expenditures and vendor contracts.
+• Assist in annual technology planning and budgeting efforts.
+• Recommend cost-effective technology solutions and opportunities for operational efficiencies.
+Other Duties as Assigned
+We value a collaborative and adaptable work environment. Team members may be asked to:
+• Support new initiatives and emerging organizational priorities
+• Partner across departments to advance shared goals
+• Step in to assist colleagues during absences or periods of increased workload
+• Contribute to projects beyond core role responsibilities
+Requirements
+• Bachelor’s degree or equivalent combination of education and relevant professional experience.
+• Minimum of six to eight years of progressively responsible experience in technology operations, digital transformation, business systems, technology enablement, or related fields.
+• Experience working with technology vendors, service providers, or outsourced IT partners.
+• Working knowledge of Microsoft 365 and modern workplace technologies.
+• Experience supporting technology implementations, business process improvements, or digital solutions.
+• Familiarity with automation, low-code/no-code tools, artificial intelligence, or emerging workplace technologies.
+• Strong project management, organizational, analytical, and problem-solving skills.
+• Strong communication and interpersonal skills, including the ability to explain technical concepts to non-technical audiences.
+• Ability to manage multiple priorities and coordinate work across internal and external stakeholders.
+• Ability to work collaboratively across teams, functions, and geographies in a dynamic environment.
+• Experience working across cultures, geographies, and diverse perspectives. Global or social impact sector experience is valued but not required.
+• Fluency in English and Spanish
+PREFERRED QUALIFICATIONS
+· Experience supporting nonprofit, international development, education, or mission-driven organizations.
+· Experience with Microsoft Power Platform, Copilot, SharePoint, Power Automate, or similar automation tools.
+· Experience leading organizational technology change initiatives.
+· Familiarity with cybersecurity principles, data governance, and information management practices.
+· Experience supporting globally distributed or remote teams.
+Core Competencies
+• Technology Enablement
+• Technology Operations
+• AI & Automation
+• Process Improvement
+• Project Management
+• Vendor Management
+• Problem Solving
+• Technology Adoption
+• Stakeholder Engagement
+• Cross-Functional Collaboration
+• Communication
+• Adaptability & Continuous Learning
+CULTURE AND VALUES
+At IYF, We seek leaders who are…
+• Purpose-driven: self-motivated by the mission to grow our organization and transform the future for youth globally.
+• Self-accountable: able to deliver on commitments with minimal oversight, thriving in a high-functioning, entrepreneurial team.
+• Growth & learning-oriented: seeking better solutions and improvements to drive growth and innovation across the org.
+• Empathetic and collaborative: skilled at building relationships, working effectively across cultures, and elevating team performance.
+We strongly encourage candidates of all different backgrounds and identities to apply. Each new hire is an opportunity for us to bring in a different perspective, and we are always eager to further diversify our organization. IYF is committed to building an inclusive, supportive place for you to do the best and most rewarding work of your career.
+Salary Description
+MXN 1,100,000 -1,300,000 annually
