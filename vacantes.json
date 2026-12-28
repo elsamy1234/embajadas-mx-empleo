@@ -1059,21 +1059,6 @@
    "ultima_ok": "2026-12-28T13:06-06:00",
    "url": "https://careers.unido.org/search/?q=mexico"
   },
-  "opensociety": {
-   "avisada": false,
-   "error": "HTTP 429 al leer https://osfglobal.wd5.myworkdayjobs.com/wday/cxs/osfglobal/OSF/job/Mexico-City/Director--Geographic-Communications_JR-0003862-1",
-   "fallas": 1,
-   "grupo": "ong",
-   "intento": "2026-12-28T13:06-06:00",
-   "manual": false,
-   "nota": "",
-   "pais": "Open Society Foundations",
-   "portal": "",
-   "seccion": true,
-   "siglas": "OSF",
-   "ultima_ok": "",
-   "url": "https://osfglobal.wd5.myworkdayjobs.com/OSF"
-  },
   "paisesbajos": {
    "avisada": false,
    "error": "",
