@@ -1,4 +1,4 @@
-# Embajadas MX Empleo
+# El Agregado (diplomático)
 
 Vacantes que publican embajadas y consulados en México, reunidas en una sola página.
 
