@@ -8,15 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..125,400..800&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c5b6f2'/%3E%3Cpath d='M7 5h3v23H7z' fill='%231d1538'/%3E%3Cpath d='M10 6h16v11H10z' fill='%2343309c'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E.a{fill:%23272336}@media(prefers-color-scheme:dark){.a{fill:%23fff}}%3C/style%3E%3Cpath fill='%232b86bb' d='M8 4h23l-4.5 3.8 4.5 3.7H8z'/%3E%3Cpath fill='%237460c4' d='M8 13.3h19l-4.5 3.7 4.5 3.700H8z'/%3E%3Cpath fill='%23c9487f' d='M8 22.500h23l-4.5 3.7 4.5 3.800H8z'/%3E%3Cpath class='a' d='M5 0a3.6 3.6 0 0 1 3 5.600V32H2V5.600A3.6 3.6 0 0 1 5 0z'/%3E%3C/svg%3E">
+<script>try{const t=JSON.parse(localStorage.getItem('tema'));if(t)document.documentElement.dataset.tema=t}catch{}</script>
 <style>
 /* El encabezado es Reforma con las jacarandas en flor: las embajadas izan bandera y los organismos cuelgan pendones de los faroles.
    Casi ninguna bandera usa morado, así que todas se distinguen sobre él. */
 :root{color-scheme:light dark;
---papel:light-dark(#fff,#15112a);--tinta:light-dark(#1d1538,#efeaff);--suave:light-dark(#5c5479,#b3a9d6);
---jaca:light-dark(#c5b6f2,#3a2e74);--tinte:light-dark(#f4f1fd,#231c45);--linea:light-dark(#d9d1ee,#3d3465);
---accion:light-dark(#43309c,#c5b6f2);--sobre:light-dark(#fff,#1d1538);--calle:light-dark(#1d1538,#0c0820);
---urge:light-dark(#bb2d14,#ff9377);--si:light-dark(#0b6a4e,#6fd6b0)}
+--papel:light-dark(#fff,#17161d);--tinta:light-dark(#272336,#eeecf3);--suave:light-dark(#625d72,#aba7b8);
+--jaca:light-dark(#e3def1,#2d2b38);--tinte:light-dark(#f7f6fb,#211f2a);--linea:light-dark(#dcd8e6,#3b3947);
+--accion:light-dark(#5a4b9c,#c9c0e8);--sobre:light-dark(#fff,#211d33);--calle:light-dark(#322d45,#0f0e14);
+--urge:light-dark(#b5341d,#ff9a80);--si:light-dark(#1c6b52,#7fd1b2)}
+:root[data-tema=claro]{color-scheme:light}:root[data-tema=oscuro]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Encode Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}
@@ -28,14 +30,20 @@ button,select,input{font:inherit;font-stretch:inherit;color:inherit}button{curso
 header{background:var(--jaca);padding-top:clamp(22px,3vw,40px)}
 .frente{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,5vw,72px);align-items:end}
 header h1{font-size:clamp(35px,5.2vw,66px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:.98}
+/* La E del nombre es el logo: un asta con tres banderas, una por familia. Se repite en el ícono de la pestaña. */
+.marca{height:.86em;width:auto;margin:0 .07em 0 0;vertical-align:-.035em;fill:var(--tinta);overflow:visible}.marca .onu{fill:light-dark(#23719f,#58abd6)}.marca .organismo{fill:light-dark(#5a4b9c,#bcb1e0)}.marca .ong{fill:light-dark(#a13d68,#dc7ba3)}
 #resumen{max-width:50ch;text-wrap:pretty}
 /* La banqueta: ahí se plantan los postes y ahí están las secciones, siempre a la mano. */
 .calle{position:sticky;top:0;z-index:5;background:var(--calle);color:#fff}
+.calle{display:flex;justify-content:space-between;align-items:center;gap:16px}.calle.banda{padding-inline:max(4vw,16px,(100% - 1240px)/2)}.calle.banda>*{margin-inline:0}nav button{white-space:nowrap}
 nav{display:flex;padding-top:7px}
+#tema{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 0 0 12px;border:0;background:none;color:inherit;font-weight:600}#tema svg{width:20px;height:20px;fill:currentColor}
+#tema:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}#tema:focus-visible{outline-color:#c9c0e8;outline-offset:-2px}
+
 nav button{border:0;background:none;padding:0 18px;min-height:45px;font-weight:600;border-radius:6px 6px 0 0}
 nav button:first-child{margin-left:-18px}nav button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-nav button[aria-selected=true]{box-shadow:inset 0 3px light-dark(#0000,#c5b6f2);background:var(--papel);color:var(--tinta);text-decoration:none}nav button:first-child[aria-selected=true]{margin-left:0}
-nav button:focus-visible{outline-color:#c5b6f2;outline-offset:-4px}
+nav button[aria-selected=true]{box-shadow:inset 0 3px light-dark(#0000,#c9c0e8);background:var(--papel);color:var(--tinta);text-decoration:none}nav button:first-child[aria-selected=true]{margin-left:0}
+nav button:focus-visible{outline-color:#c9c0e8;outline-offset:-4px}
 
 .astas{display:flex;gap:0 clamp(22px,2.6vw,34px);overflow-x:auto;padding-top:clamp(24px,3vw,38px)}
 .tramo{flex:none;display:flex;flex-direction:column}.tramo>div{flex:1;display:flex;gap:0 clamp(18px,3vw,40px)}
@@ -49,13 +57,13 @@ nav button:focus-visible{outline-color:#c5b6f2;outline-offset:-4px}
 .asta:focus-visible{outline-color:var(--tinta);outline-offset:-3px}
 .bandera{display:block;width:48px;height:32px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px light-dark(#1d153826,#ffffff26)}
 /* Cada familia tiene color y remate: la ONU en dos puntas, los demás organismos en una y las ONG en curva. */
-.onu{--p:#0b6cb0;--p1:#fff;--p2:#9bdcff;--corte:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%)}
-.organismo{--p:light-dark(#43309c,#c5b6f2);--p1:light-dark(#fff,#1d1538);--p2:light-dark(#c9baff,#5e48bd);--corte:polygon(0 0,100% 0,100% 89%,50% 100%,0 89%)}
-.ong{--p:#a81e63;--p1:#fff;--p2:#ffbfdb;--corte:ellipse(100% 100% at 50% 0)}
+.onu{--p:#23719f;--p1:#fff;--p2:#aedcf2;--corte:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%)}
+.organismo{--p:light-dark(#5a4b9c,#bcb1e0);--p1:light-dark(#fff,#211d33);--p2:light-dark(#d3c9f3,#6857ab);--corte:polygon(0 0,100% 0,100% 89%,50% 100%,0 89%)}
+.ong{--p:#a13d68;--p1:#fff;--p2:#f7c6d9;--corte:ellipse(100% 100% at 50% 0)}
 .pendon{display:grid;place-content:center;width:46px;height:62px;padding-bottom:6px;container-type:inline-size;background:var(--p);color:var(--p1);clip-path:var(--corte);border-radius:0;box-shadow:none}
 .pendon svg{display:block;width:66cqw;margin:auto;fill:currentColor;overflow:visible}.pendon b{display:none;text-align:center;font-size:25cqw;line-height:1;font-weight:700;font-stretch:80%}
 .pendon .s{fill:var(--p2)}.pendon .f{fill:var(--p)}.pendon .l{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.pendon .f2{stroke:var(--p)}.pendon .b{stroke:var(--p);stroke-width:2.5}
-.asta .pendon,.cima .pendon,.formas .pendon{place-content:start center;aspect-ratio:2/3;height:auto;padding:17% 0 0}:is(.asta,.cima,.formas) .pendon svg{margin-bottom:12cqw}.asta .pendon b,.cima .pendon b,.formas .pendon b{display:block}
+.asta .pendon,.cima .pendon{place-content:start center;aspect-ratio:2/3;height:auto;padding:17% 0 0}:is(.asta,.cima) .pendon svg{margin-bottom:12cqw}.asta .pendon b,.cima .pendon b{display:block}
 .pendon .larga{font-size:21cqw;font-stretch:75%}
 .tramo:has(.pendon)>div{gap:0 12px}.asta:has(.pendon){width:80px;font-size:14px}
 .asta:has(.pendon)::after{content:"";position:absolute;left:4px;right:0;top:17px;height:5px;border-radius:0 3px 3px 0;background:var(--poste)}
@@ -63,8 +71,8 @@ nav button:focus-visible{outline-color:#c5b6f2;outline-offset:-4px}
 .asta:has(.pendon):hover>span:last-child,.asta:has(.pendon)[aria-pressed=true]>span:last-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
 .asta .pendon{transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s}.asta:hover .pendon{transform:rotate(-3deg)}
-.izar .pendon{animation:colgar .7s cubic-bezier(.2,.7,.2,1) calc(var(--n)*50ms) backwards}
-.izar .bandera:not(.pendon),.pasos .tela{animation:izar .9s cubic-bezier(.2,.7,.2,1) calc(var(--n)*70ms) backwards}
+.izar .pendon,.pasos .pendon{animation:colgar .7s cubic-bezier(.2,.7,.2,1) calc(var(--n)*50ms) backwards}
+.izar .bandera:not(.pendon){animation:izar .9s cubic-bezier(.2,.7,.2,1) calc(var(--n)*70ms) backwards}
 #detalle[open]{animation:entrar .22s ease-out}}
 @keyframes izar{from{transform:translateY(62%)}}
 @keyframes colgar{from{clip-path:polygon(0 0,100% 0,100% 0,50% 0,0 0)}}
@@ -85,7 +93,8 @@ main{padding-block:32px 72px}
 .casillas{margin-top:12px}
 .casillas label{display:flex;gap:8px;align-items:center;min-height:38px;cursor:pointer}
 .casillas input{width:20px;height:20px;margin:0;accent-color:var(--accion)}
-.vista{position:absolute;right:0;top:0;width:max-content}.vista button{padding-inline:16px}#mas{display:none}
+.barra{display:flex;justify-content:flex-end;align-items:center;gap:20px;position:absolute;right:0;top:0;z-index:1}
+.c-orden{display:flex;align-items:center;gap:12px}.c-orden select{width:auto;font-stretch:88%}.vista{flex:none;width:max-content}.vista button{display:flex;align-items:center;gap:8px;padding-inline:13px}.vista svg{width:20px;height:20px;fill:currentColor}#mas{display:none}
 .enlace{border:0;background:none;color:var(--accion);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
 .aviso{background:var(--tinte);border-radius:6px;padding:12px 16px;margin-bottom:16px}
 .grupo{font-size:27px;font-weight:700;margin:44px 0 14px}.hoja .grupo:first-child{margin-top:6px}.grupo small{font-size:17px;font-weight:400;color:var(--suave);margin-left:10px}
@@ -111,7 +120,7 @@ main{padding-block:32px 72px}
 .rotulos{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;align-items:center}
 .info .rotulos{margin-top:8px}
 .rotulos .nueva,.rotulos .dest,.rotulos .tipo,.rotulos .rest{padding:1px 8px;border-radius:3px;font-weight:600}
-.nueva{background:var(--tinta);color:var(--papel)}.dest{background:var(--jaca)}.tipo{box-shadow:inset 0 0 0 1px var(--suave)}.rest{color:var(--urge);box-shadow:inset 0 0 0 1px}
+.nueva{background:var(--tinta);color:var(--papel)}.dest{background:light-dark(#ddd6f1,#4a4269)}.tipo{box-shadow:inset 0 0 0 1px var(--suave)}.rest{color:var(--urge);box-shadow:inset 0 0 0 1px}
 .plazo{position:relative;line-height:1.3;font-size:15px;color:var(--suave)}
 .plazo b{display:block;font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.02em;color:var(--tinta);margin-bottom:4px;white-space:nowrap}.plazo.urge b{color:var(--urge)}
 .acc{display:grid;gap:8px;align-content:start}
@@ -135,37 +144,33 @@ main{padding-block:32px 72px}
 .directorio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 40px}
 .f{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
 .f .dato{display:block;line-height:1.35}.f a{min-height:44px;display:flex;align-items:center;font-size:15px}
-/* Cómo usar: los pasos ocupan las astas del encabezado, con el control real en lugar de la bandera. */
-.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,40px);list-style:none;margin-block:0;padding:26px 0 0}
-.pasos li{position:relative;padding:8px 0 28px}
-.pasos li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:5px 5px 0 0;background:var(--tinta)}
-.tela{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:clamp(104px,11vw,140px);margin-left:5px;padding:10px;background:var(--papel);text-align:center;line-height:1.2}
-.tela.b{background:var(--accion)}.tela.c{background:var(--tinta)}
-.tela>*{max-width:100%}.tela .campo-m{width:min(190px,100%);padding:11px 12px;border-radius:6px;background:var(--papel);text-align:left}
-.tela .titulo-m{font-size:20px;font-weight:700;text-decoration:underline;text-decoration-color:var(--accion);text-decoration-thickness:2px;text-underline-offset:4px}
-.tela .marca-m{padding:11px 16px;border-radius:6px;background:var(--si);color:var(--sobre);font-weight:700}
-.pasos h2{margin:14px 0 4px;font-size:24px;font-weight:700;font-stretch:112%;letter-spacing:-.01em}.pasos h2,.pasos p{padding-left:15px}.pasos p{text-wrap:pretty}
-.guia section+section{margin-top:56px}.guia .grupo{margin-top:12px}.guia .entrada{max-width:68ch;margin-bottom:22px;text-wrap:pretty}
-.lectura{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
-.muestra{display:grid;gap:14px;padding:24px;border-radius:6px;background:var(--tinte)}
-.muestra .bandera{width:72px;height:48px;background:linear-gradient(90deg,#43309c 33.4%,#fff 33.4% 66.7%,#c5b6f2 66.7%)}
-.muestra [data-n]{display:flex;align-items:center;gap:10px;margin:-5px -8px;padding:5px 8px;border-radius:6px}
-.muestra .tit{font-size:23px;font-weight:700;line-height:1.15;text-decoration:underline;text-decoration-color:var(--suave);text-decoration-thickness:2px;text-underline-offset:4px}
-.muestra .mes{font-size:18px;font-weight:700}.muestra .par{display:flex;flex-wrap:wrap;gap:10px 18px}.muestra .dias{font-size:27px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.muestra .rotulos{gap:6px 8px}.muestra .boton,.muestra .tira{flex:1}.muestra .tira{background:var(--papel)}
-.muestra .tira span{flex:1 1 auto;padding:10px 6px;font-size:14px;font-stretch:84%;font-weight:500;text-align:center;white-space:nowrap}.muestra .tira span+span{border-left:1px solid var(--linea)}
+/* Cómo usar: los cuatro pasos cuelgan de los mismos faroles, en pendones de tinta para no confundirse con una familia. */
+.paso{--p:light-dark(#322d45,#eeecf3);--p1:light-dark(#fff,#272336);--p2:light-dark(#c9c0e8,#8a7cc0);--corte:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%)}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,2.6vw,34px);list-style:none;margin-block:0;padding:clamp(24px,3vw,38px) 0 0}
+.pasos li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 18px}.pasos .asta{width:auto;cursor:default}.pasos .asta .pendon b{font-size:27cqw}
+.pasos h2{margin:20px 0 5px;font-size:24px;font-weight:700;font-stretch:112%;letter-spacing:-.01em}.pasos p{padding-bottom:26px;text-wrap:pretty}
+/* Mismas dos columnas que la lista: a la izquierda de qué trata, a la derecha el contenido. */
+.guia>section{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 clamp(32px,4vw,56px);align-items:start}.guia>section+section{margin-top:72px}
+.guia .grupo{margin:0 0 10px;padding:0;border:0;text-wrap:balance}.guia .intro p{color:var(--suave)}.guia .intro p+p{margin-top:10px}
+.muestra{border-bottom:1px solid var(--linea)}.muestra .v{align-items:start}.muestra .bandera{background:linear-gradient(90deg,#5a4b9c 33.4%,#fff 33.4% 66.7%,#cfc6ec 66.7%)}
+.muestra [data-n]{display:flex;align-items:center;gap:10px;width:fit-content;border-radius:4px}.muestra .info{display:grid;gap:7px}.muestra .plazo{display:flex;gap:10px;align-items:start}
+.muestra .tit{font-size:22px;font-weight:700;line-height:1.15;text-decoration:underline;text-decoration-color:var(--linea);text-decoration-thickness:1px;text-underline-offset:5px}
+.muestra .mes{font-size:18px;font-weight:700}.muestra .par{display:flex;flex-wrap:wrap;gap:7px 18px}.muestra .acc{gap:8px}.muestra .acc [data-n]{width:auto}
+.muestra .boton,.muestra .tira{flex:1}.muestra .rotulos{margin:0}
+.muestra .tira span{flex:1 1 auto;padding:10px 4px;font-size:13px;font-stretch:80%;font-weight:500;text-align:center;white-space:nowrap}.muestra .tira span+span{border-left:1px solid var(--linea)}
 .muestra .i{top:0;margin:0;display:grid;place-items:center;flex:none}
 .num{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accion);color:var(--sobre);font-size:14px;line-height:1;font-weight:700}
-.muestra .num{margin-left:auto}.muestra .par .num{margin-left:0}
-.claves{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px 28px;list-style:none;margin:0;padding:0}
-.claves li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;align-content:start;padding:8px;border-radius:6px}.claves strong{display:block}
-.guia [data-n].toca{box-shadow:0 0 0 2px var(--accion)}
-.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px 40px}
-.catalogo .abrir{font-size:17px;font-weight:600;min-height:32px}.catalogo strong{display:inline-block;padding:5px 0;font-size:17px;font-weight:600;line-height:1.3}.catalogo small{font-size:15px;color:var(--suave);margin-left:8px;white-space:nowrap}
-.catalogo .ir{display:flex;flex-wrap:wrap;gap:0 18px}.catalogo .ir .abrir{font-size:15px;min-height:36px}
-.formas{display:grid;align-items:end;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}.formas .bandera{width:96px;height:64px;margin-bottom:12px}.formas .pendon{width:78px;height:117px;padding-top:14px}.formas>div{align-self:stretch;display:grid;grid-template-rows:117px auto 1fr;gap:12px 0}.formas h3{margin:0 0 -8px}.formas>div>.bandera:not(.pendon){align-self:end}.formas .bandera{margin:0}.formas h3{margin-bottom:4px}
-.catalogo.de-tipo{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.catalogo+h3{margin:34px 0 14px}.guia h3{font-size:19px;font-weight:700;margin-bottom:12px}
-.dudas{max-width:820px}.dudas details{border-top:1px solid var(--linea)}.dudas summary{padding:14px 0 14px 18px;text-indent:-18px;font-size:17px;font-weight:600;cursor:pointer}.dudas summary:hover{color:var(--accion)}
+.claves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;list-style:none;margin:28px 0 0;padding:0}
+.claves li{border-radius:4px}.claves strong{display:block;margin:8px 0 2px}
+.guia [data-n].toca{box-shadow:0 0 0 5px var(--papel),0 0 0 7px var(--accion)}
+/* Cada familia cuelga de su propio riel, del mismo color que en el encabezado. */
+.familia+.familia{margin-top:40px}.guia h3{font-size:19px;font-weight:700}.familia ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 0;list-style:none;margin:14px 0 0;padding:0;font-size:14px;line-height:1.3}
+.familia li{border-top:5px solid var(--p);padding-right:12px}.familia li span:last-child{display:block;margin-top:9px;text-wrap:balance}.familia .pendon{place-content:start center;width:70px;height:105px;padding:12px 0 0;margin-left:4px}.familia .pendon svg{margin-bottom:8px}.familia .pendon b{display:block}
+.familia .de-pais li{border:0}.familia .de-pais .bandera{width:66px;height:44px}
+.catalogo>div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 170px;gap:2px 24px;align-items:start;padding:14px 0;border-top:1px solid var(--linea)}.catalogo>div:last-child{border-bottom:1px solid var(--linea)}
+.catalogo strong{justify-self:start;font-weight:600;line-height:1.5}.catalogo strong.dest{padding:0 8px;margin-left:-8px;border-radius:3px}
+.catalogo .ir{display:grid;justify-items:start;gap:2px}.catalogo .ir .abrir{font-size:15px;font-weight:600;min-height:26px}
+.dudas details:last-child{border-bottom:1px solid var(--linea)}.dudas details{border-top:1px solid var(--linea)}.dudas summary{padding:14px 0 14px 18px;text-indent:-18px;font-size:17px;font-weight:600;cursor:pointer}.dudas summary:hover{color:var(--accion)}
 .dudas p{max-width:68ch;padding:0 0 18px 18px;text-wrap:pretty}
 .vacio{padding:48px 0;max-width:46ch;color:var(--suave)}
 footer{background:var(--tinte);padding-block:26px 34px;font-size:15px}footer p{margin-bottom:8px}
@@ -185,21 +190,24 @@ dt{color:var(--suave)}dd{margin:0;overflow-wrap:anywhere}dd::first-letter{text-t
 #detalle h3{font-size:22px;font-weight:700;margin:36px 0 6px}#copiar{margin:14px 0 20px}
 .integro{max-width:72ch;overflow-wrap:anywhere}.integro p+p{margin-top:10px}.integro .punto{padding-left:1em;text-indent:-1em}.integro .punto+.punto{margin-top:4px}
 
-@media(max-width:1020px){.claves{grid-template:none/minmax(0,1fr);grid-auto-flow:row;gap:4px}.lectura{grid-template-columns:repeat(2,minmax(0,1fr))}.formas{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Sin lugar junto al título, el orden y la vista van en su propio renglón. */
+@media(max-width:1240px){.barra{position:relative;justify-content:space-between;margin-bottom:18px}}
+@media(max-width:1020px){nav button{padding:0 14px}nav button:first-child{margin-left:-14px}#tema{width:44px;padding:0;justify-content:center}#tema span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guia>section{grid-template-columns:minmax(0,1fr);gap:22px 0}.guia .intro{max-width:68ch}.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frente{grid-template-columns:minmax(0,1fr)}#resumen{max-width:68ch}
 .mesa{grid-template-columns:minmax(0,1fr)}.mesa>*{grid-row:auto}.hoja{margin-top:24px}.mesa:has(>[hidden]) .hoja{margin-top:0}
 /* Con poco ancho queda a la vista el buscador; los demás filtros se abren con su botón. */
 #panel-filtros{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:end}#mas{display:flex;order:1}.filtros{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}.casillas{order:2;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}
 #panel-filtros:not(.abierto) .filtros{grid-template-columns:minmax(0,1fr)}#panel-filtros:not(.abierto) :is(.campo:not(.c-q),.casilla){display:none}#panel-filtros.abierto{grid-template-columns:minmax(0,1fr)}#panel-filtros.abierto #mas{margin-top:6px;order:3}}
 @media(max-width:720px){#panel-filtros.abierto .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}#panel-filtros.abierto .c-q{grid-column:1/-1}
-.calle{position:static;padding-inline:8px}nav{display:grid;grid-template-columns:repeat(3,auto);padding:6px 0 0}nav button,nav button:first-child{margin:0;padding:0 8px;font-stretch:84%;border-radius:6px}nav button:nth-child(n+4){border-radius:6px 6px 0 0}
-.vista{position:static;margin:0 0 10px auto}.vista button{min-height:42px}
+.calle.banda{position:static;display:block;padding-inline:8px}#tema{position:absolute;top:20px;right:12px;width:44px;padding:0;justify-content:center;color:var(--tinta)}#tema:focus-visible{outline-color:var(--accion)}header h1{padding-right:44px}nav{display:grid;grid-template-columns:repeat(3,auto);padding:6px 0 0}nav button,nav button:first-child{margin:0;padding:0 8px;font-stretch:84%;border-radius:6px}nav button:nth-child(n+4){border-radius:6px 6px 0 0}
+.barra{position:static;align-items:end;gap:10px;margin-bottom:22px}.c-orden{flex:1;min-width:0;display:block}.c-orden select{width:100%;min-height:52px}.vista button{min-height:50px;flex-direction:column;justify-content:center;gap:3px;padding-inline:12px;font-size:13px}
 .renglones .v{grid-template-columns:44px minmax(0,1fr);gap:0 14px}.renglones .bandera{width:44px;height:29.3px;grid-row:1}.renglones .pendon{height:59px}
 .renglones .info{grid-row:1}.renglones .plazo,.renglones .acc{grid-column:2}.renglones .plazo{margin:12px 0}
 .renglones .plazo b{font-size:23px}.renglones .sueldo .i{top:-.1em}.renglones .plazo .globo{max-width:100%}
-.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{display:grid;grid-template-columns:142px minmax(0,1fr);padding:0 0 22px}.pasos li:first-child{padding-top:8px}.pasos li+li::before{border-radius:0}
-.tela{height:92px;grid-row:1/3;font-size:14px}.tela .campo-m{padding:9px 10px}.tela .titulo-m{font-size:16px}.tela .boton,.tela .marca-m{min-height:0;padding:9px 11px;font-size:14px}.pasos h2{margin:0 0 2px;font-size:21px}
-.lectura,.claves{grid-template:none/minmax(0,1fr)}.claves{grid-auto-flow:row;gap:4px}.claves li{margin-inline:-8px}.muestra{padding:18px}.guia section+section{margin-top:44px}
+.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{grid-template-columns:84px minmax(0,1fr);gap:0 16px}.pasos h2{margin:14px 0 2px;font-size:21px}.pasos p{padding-bottom:16px}
+.guia>section+section{margin-top:56px}.claves{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.muestra .plazo,.muestra .acc{max-width:300px}
+.familia ul{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.catalogo>div{grid-template-columns:minmax(0,1fr)}.catalogo .ir{display:flex;flex-wrap:wrap;gap:0 18px}.catalogo .ir .abrir{min-height:36px}
 /* Dos por renglón: las marcas se ponen desde los detalles y aquí solo se ve la que ya tenga. */
 .compacta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compacta .v{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:8px}
 .compacta .plazo b{display:block;margin:0 0 2px}.compacta .tira button[aria-pressed=false],.compacta .acc:not(:has([aria-pressed=true])){display:none}
@@ -209,18 +217,14 @@ dt{color:var(--suave)}dd{margin:0;overflow-wrap:anywhere}dd::first-letter{text-t
 </head>
 <body>
 <header class="banda">
-<div class="frente"><h1>Embajadas MX Empleo</h1><p id="resumen">Vacantes de embajadas y consulados en México</p></div>
+<div class="frente"><h1 aria-label="Embajadas MX Empleo"><svg class="marca" viewBox="2 0 29 32" aria-hidden="true"><path class="onu" d="M8 4h23l-4.5 3.8 4.5 3.7H8z"/><path class="organismo" d="M8 13.3h19l-4.5 3.7 4.5 3.700H8z"/><path class="ong" d="M8 22.500h23l-4.5 3.7 4.5 3.800H8z"/><path d="M5 0a3.6 3.6 0 0 1 3 5.600V32H2V5.600A3.6 3.6 0 0 1 5 0z"/></svg><span aria-hidden="true">mbajadas MX Empleo</span></h1><p id="resumen">Vacantes de embajadas y consulados en México</p></div>
 <div class="astas" id="astas" role="group"></div>
 <ol class="pasos" id="pasos" hidden>
-<li style="--n:0"><div class="tela b" aria-hidden="true"><span class="campo-m">asistente</span></div><h2>Encuentra</h2><p>Escribe una palabra, usa los filtros o toca una bandera o un pendón.</p></li>
-<li style="--n:1"><div class="tela" aria-hidden="true"><span class="titulo-m">Asistente de prensa</span></div><h2>Abre</h2><p>Presiona el nombre del puesto para ver sus datos y el texto íntegro.</p></li>
-<li style="--n:2"><div class="tela c" aria-hidden="true"><span class="marca-m">Me interesa</span></div><h2>Marca</h2><p>Guarda las que te gusten. Las encuentras después en “Mis marcas”.</p></li>
-<li style="--n:3"><div class="tela" aria-hidden="true"><span class="boton fuerte">Página oficial</span></div><h2>Postula</h2><p>Hazlo en el sitio de quien contrata. Aquí no se reciben solicitudes.</p></li>
 </ol>
 </header>
 <div class="calle banda"><nav role="tablist" aria-label="Secciones" id="tabs">
 <button role="tab" data-t="abiertas">Embajadas</button><button role="tab" data-t="organismos">Organismos y ONG</button><button role="tab" data-t="marcadas">Mis marcas</button><button role="tab" data-t="historial">Historial</button><button role="tab" data-t="embajadas">Directorio</button><button role="tab" data-t="guia">Cómo usar</button>
-</nav></div>
+</nav><button type="button" id="tema"></button></div>
 <main class="banda">
 <div>
 <div id="avisos"></div>
@@ -243,7 +247,7 @@ dt{color:var(--suave)}dd{margin:0;overflow-wrap:anywhere}dd::first-letter{text-t
 </div>
 <button type="button" class="boton" id="mas" aria-expanded="false">Filtros</button>
 </div>
-<div class="hoja"><div class="tira vista" id="vista" role="group" aria-label="Tamaño de los recuadros"><button type="button" data-v="0">Lista</button><button type="button" data-v="1">Compacta</button></div>
+<div class="hoja"><div class="barra" id="barra"><div class="campo c-orden" data-a="orden"><select id="orden"></select></div><div class="tira vista" id="vista" role="group" aria-label="Tamaño de los recuadros"><button type="button" data-v="0" title="Un renglón por vacante, con todos los datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h5v5H2zm0 7h5v5H2zm0 7h5v5H2zM10 4h12v3H10zm0 7h12v3H10zm0 7h12v3H10z"/></svg>Lista</button><button type="button" data-v="1" title="Recuadros pequeños para ver más vacantes a la vez"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h9v8H2zm11 0h9v8h-9zM2 13h9v8H2zm11 0h9v8h-9z"/></svg>Compacta</button></div></div>
 <div id="lista" aria-live="polite"></div></div>
 </div>
 </div>
@@ -292,6 +296,7 @@ const AYUDA={
   area:['Área',()=>[['','Muestra solo los puestos de un tipo de trabajo. El programa asigna el área según las palabras del título o la oficina, así que puede equivocarse.'],...explica('area',AREAS)()]],
   ciudad:['Ciudad',()=>[['','Muestra solo las vacantes cuyo lugar de trabajo está en esa ciudad.']]],
   oficina:['Sede',()=>[['Solo embajadas','la embajada y sus áreas, como consejerías, cooperación y centros culturales.'],['Solo consulados y oficinas','las sedes consulares y oficinas, casi siempre fuera de la capital.']]],
+  orden:['Ordenar por',()=>[['','Las vacantes de Ciudad de México siempre salen antes que las de otras ciudades.'],['Más recientes','según la fecha de publicación. Si el aviso no la dice, cuenta el día en que el programa lo encontró.'],['Sueldo más alto','al final quedan las que no publican sueldo. Si hay un rango, cuenta la cantidad menor. Los dólares se toman a 20 pesos y los euros a 21, según Banxico al 30 dic 2026. Eso solo sirve para ordenar.']]],
   tipo:['Contrato',()=>explica('tipo',TIPOS)()],
   destacadas:['Solo áreas destacadas',()=>[['','Deja solo estas cuatro áreas: '+DESTACADAS.join(', ')+'. Son las que llevan el rótulo morado.']]],
   publico:['Ocultar restringidas',()=>[['','Quita las vacantes que no son para todo público, como las que piden cierta nacionalidad, trabajar ya en la misión o ser familiar de su personal.']]],
@@ -387,7 +392,7 @@ function ayudas(){
   for(const c of document.querySelectorAll('[data-a]')){
     const[n,f]=AYUDA[c.dataset.a],t=n.call?n():n,l=f(),i=c.querySelector('.i');
     if(c.matches('.campo'))c.querySelector('label').textContent=t;
-    i.setAttribute('aria-label',`Qué filtra ${t}. `+l.map(([t,x])=>(t?t+': ':'')+x).join(' '));
+    i.setAttribute('aria-label',`${c.dataset.a==='orden'?'Cómo funciona':'Qué filtra'} ${t}. `+l.map(([t,x])=>(t?t+': ':'')+x).join(' '));
     i.nextElementSibling.innerHTML=l.map(renglon).join('');
   }
 }
@@ -396,10 +401,10 @@ for(const c of document.querySelectorAll('[data-a]')){
   c.matches('.campo')?c.insertAdjacentHTML('afterbegin',`<div><label for="${id}"></label>${i}</div>`):c.insertAdjacentHTML('beforeend',i);
 }
 // El recuadro de ayuda se recorre para no salirse de la pantalla.
-const acomodar=e=>{const b=e.target.closest?.('#panel-filtros .i');if(!b)return;
+const acomodar=e=>{const b=e.target.closest?.('[data-a] .i');if(!b)return;
   const g=b.nextElementSibling,an=document.documentElement.clientWidth,w=Math.min(b.closest('[data-a=area]')?640:340,an-32);
   g.style.cssText=`width:${w}px;max-width:none;left:${Math.min(0,an-16-w-b.closest('[data-a]').getBoundingClientRect().left)}px`};
-for(const t of['pointerover','focusin','click'])$('panel-filtros').addEventListener(t,acomodar,true);
+for(const t of['pointerover','focusin','click'])for(const p of['panel-filtros','barra'])$(p).addEventListener(t,acomodar,true);
 const CLAVES=[['Puesto','Presiónalo para abrir los detalles.'],['Quién contrata y dónde','La embajada, el consulado o la organización, y la ciudad del trabajo.'],['Sueldo','Se muestra por mes. El signo ≈ indica que el programa lo calculó, por ejemplo a partir de un sueldo anual.'],['La “i”','Explica cómo se calculó un dato o por qué falta. Pasa el cursor o tócala.'],
   ['Rótulos','“Nueva” se encontró en los últimos días. El morado señala un área destacada. El de borde rojo dice quién puede postular.'],['Plazo','Los días que faltan para el cierre. Se pone en rojo cuando quedan tres o menos.'],['Página oficial','Abre el aviso original, donde se postula.'],['Tus marcas','Presiona una para ponerla y otra vez para quitarla. “Descartada” quita la vacante de la lista.']];
 const DUDAS=()=>{const emb=D.fuentes.filter(f=>!f.grupo&&!f.portal),solas=emb.filter(f=>!f.manual).length;return[
@@ -413,24 +418,31 @@ const DUDAS=()=>{const emb=D.fuentes.filter(f=>!f.grupo&&!f.portal),solas=emb.fi
 // Cada opción lleva a sus vacantes abiertas; las que hoy no tienen ninguna solo se explican.
 const catalogo=(id,mapa)=>`<div class="catalogo de-${id}">${Object.entries(mapa).map(([k,x])=>{
   const ir=[['abiertas','en embajadas'],['organismos','en organismos y ONG']].map(([s,t])=>[s,t,abiertas.filter(v=>EN[s](v)&&v[id]===k&&marcas[v.id]!=='descartada').length]).filter(x=>x[2]);
-  return`<div><strong>${esc(mayus(k))}</strong><p>${esc(mayus(x))}</p><p class="ir">${ir.map(([s,t,n])=>`<button class="abrir" type="button" data-ir="${id}" data-v="${esc(k)}" data-s="${s}">${n} ${t}</button>`).join('')||'<span class="dato">Ninguna hoy</span>'}</p></div>`}).join('')}</div>`;
-const FORMAS=()=>[['Embajadas y consulados','Izan la bandera de su país.','<span class="bandera" style="background:linear-gradient(90deg,#43309c 33.4%,#fff 33.4% 66.7%,#c5b6f2 66.7%)"></span>'],['Sistema de la ONU','Pendón celeste que termina en dos puntas. El dibujo recuerda a qué se dedica cada agencia.',pendon('onu','oim','OIM')],['Bancos y otros organismos','Pendón violeta que termina en una punta.',pendon('organismo','bid','BID')],['ONG','Pendón rosa que termina en curva.',pendon('ong','wri','WRI')]];
+  return`<div><strong${DESTACADAS.includes(k)?' class="dest"':''}>${esc(mayus(k))}</strong><p>${esc(mayus(x))}</p><p class="ir">${ir.map(([s,t,n])=>`<button class="abrir" type="button" data-ir="${id}" data-v="${esc(k)}" data-s="${s}">${n} ${t}</button>`).join('')||'<span class="dato">Ninguna hoy</span>'}</p></div>`}).join('')}</div>`;
+// Qué quiere decir el dibujo de cada pendón.
+const TEMA={onu:'Naciones Unidas',acnur:'Refugiados',pnud:'Desarrollo',unicef:'Infancia',unops:'Obras y proyectos',onudi:'Industria',oit:'Trabajo',unesco:'Educación y cultura',ops:'Salud',oim:'Migración',unfpa:'Población',fao:'Alimentación',
+  bancomundial:'Desarrollo mundial',bid:'Desarrollo en América Latina',caf:'Desarrollo regional',fmi:'Estabilidad económica',oea:'Diálogo entre países',ocde:'Política económica',cicr:'Ayuda humanitaria',
+  msf:'Atención médica',opensociety:'Derechos y democracia',irc:'Personas refugiadas',wri:'Medio ambiente',iyf:'Juventud',technoserve:'Negocios rurales'};
+const FAMILIAS={onu:'Celeste, en dos puntas.',organismo:'Violeta, en una punta.',ong:'Rosa, en curva.'};
+const familias=()=>{const con=[...new Set(abiertas.filter(v=>!v.grupo).map(v=>v.pais))],mas=D.fuentes.filter(f=>!f.grupo&&!f.portal&&BANDERA[f.pais]).map(f=>f.pais);
+  return`<div class="familia"><h3>Embajadas y consulados</h3><p>Izan la bandera de su país.</p><ul class="de-pais">${[...new Set([...con,...mas])].filter(p=>BANDERA[p]).slice(0,8).map(p=>`<li>${bandera(p)}<span>${esc(p)}</span></li>`).join('')}</ul></div>`
+  +Object.entries(FAMILIAS).map(([g,x])=>`<div class="familia"><h3>${GRUPOS[g]}</h3><p>${x}</p><ul>${D.fuentes.filter(f=>f.grupo===g).map(f=>`<li class="${g}" title="${esc(f.pais)}">${bandera(f.pais).replace(' aria-hidden="true"',` role="img" aria-label="${esc(f.pais)}"`)}<span>${esc(TEMA[f.clave]||f.pais)}</span></li>`).join('')}</ul></div>`).join('')};
 const num=n=>`<span class="num">${n}</span>`;
-const guia=()=>`<div class="guia">
-<section><h2 class="grupo">Así se lee una vacante</h2><div class="lectura">
-<div class="muestra" role="img" aria-label="Vacante de ejemplo con ocho partes numeradas, que se explican en la lista siguiente"><span class="bandera"></span>
+const seccion=(t,x,h)=>`<section><div class="intro"><h2 class="grupo">${t}</h2>${x.map(p=>`<p>${p}</p>`).join('')}</div><div>${h}</div></section>`;
+const guia=()=>`<div class="guia">${seccion('Así se lee una vacante',['Este ejemplo es inventado. Cada número se explica abajo.'],`<div class="lectura">
+<div class="muestra renglones" role="img" aria-label="Vacante de ejemplo con ocho partes numeradas, que se explican en la lista siguiente"><div class="v"><span class="bandera"></span><div class="info">
 <div data-n="1"><span class="tit">Asistente de prensa</span>${num(1)}</div>
 <div data-n="2"><span><strong>País de ejemplo</strong>, embajada en Ciudad de México</span>${num(2)}</div>
 <div class="par"><div data-n="3"><span class="mes">≈ $30,000 MXN al mes</span>${num(3)}</div><div data-n="4"><span class="i">i</span>${num(4)}</div></div>
-<div data-n="5"><span class="rotulos"><span class="nueva">Nueva</span><span class="dest">Prensa y diplomacia pública</span><span class="rest">Solo ciudadanos del país</span></span>${num(5)}</div>
-<div data-n="6"><span class="dias">13 días</span><span class="dato">para el cierre</span>${num(6)}</div>
-<div data-n="7"><span class="boton fuerte">Página oficial</span>${num(7)}</div>
-<div data-n="8"><span class="tira"><span>Me interesa</span><span>Ya postulé</span><span>Descartada</span></span>${num(8)}</div></div>
-<ol class="claves">${CLAVES.map(([t,x],i)=>`<li data-n="${i+1}">${num(i+1)}<div><strong>${t}</strong>${x}</div></li>`).join('')}</ol></div></section>
-<section><h2 class="grupo">Banderas y pendones</h2><p class="entrada">Los dibujos de los pendones se hicieron para esta página. No son los emblemas oficiales.</p><div class="formas">${FORMAS().map(([t,x,b])=>`<div>${b}<h3>${t}</h3><p>${x}</p></div>`).join('')}</div></section>
-<section><h2 class="grupo">Qué hay en cada área</h2><p class="entrada">Presiona una cantidad para ver esas vacantes. El programa asigna el área según las palabras del título o la oficina, así que puede equivocarse.</p>${catalogo('area',AREAS)}
-<h3>Tipos de contrato</h3>${catalogo('tipo',TIPOS)}</section>
-<section><h2 class="grupo">Dudas comunes</h2><div class="dudas">${DUDAS().map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}</div></section></div>`;
+<div data-n="5"><span class="rotulos"><span class="nueva">Nueva</span><span class="dest">Prensa y diplomacia pública</span><span class="rest">Solo ciudadanos del país</span></span>${num(5)}</div></div>
+<div class="plazo" data-n="6"><span><b>13 días</b>para el cierre</span>${num(6)}</div>
+<div class="acc"><div data-n="7"><span class="boton fuerte">Página oficial</span>${num(7)}</div>
+<div data-n="8"><span class="tira"><span>Me interesa</span><span>Ya postulé</span><span>Descartada</span></span>${num(8)}</div></div></div></div>
+<ol class="claves">${CLAVES.map(([t,x],i)=>`<li data-n="${i+1}">${num(i+1)}<strong>${t}</strong>${x}</li>`).join('')}</ol></div>`)}
+${seccion('Banderas y pendones',['El color y la punta dicen qué tipo de organización es. El dibujo recuerda a qué se dedica.','Los dibujos se hicieron para esta página. No son los emblemas oficiales.'],familias())}
+${seccion('Qué hay en cada área',['Presiona una cantidad para ver esas vacantes.','El programa asigna el área según las palabras del título o la oficina, así que puede equivocarse.'],catalogo('area',AREAS))}
+${seccion('Tipos de contrato',['También puedes elegirlos en el filtro “Contrato”.'],catalogo('tipo',TIPOS))}
+${seccion('Dudas comunes',[],`<div class="dudas">${DUDAS().map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}</div>`)}</div>`;
 let viendo='',compacta=mem.leer('compacta',false);
 function detalle(id){
   const v=D.vacantes.find(x=>x.id===id),d=$('detalle');if(!v)return;
@@ -463,6 +475,17 @@ function filtrar(lista){
 }
 const grupo=(t,l)=>l.length?`<h2 class="grupo">${t}<small>${l.length}</small></h2><div class="${compacta?'compacta':'renglones'}">${l.map(tarjeta).join('')}</div>`:'';
 const porCierre=(a,b)=>(a.cierre||'9').localeCompare(b.cierre||'9')||a.pais.localeCompare(b.pais);
+const cerrada=v=>v.cierre||v.publicada||v.cerrada_el||'',alta=v=>(v.publicada||v.primera_vez||'').slice(0,10);
+// Pesos por unidad, solo para ordenar: FIX y tabla de divisas de Banxico del 30 de diciembre de 2026.
+const PESOS={MXN:1,USD:20,EUR:21};
+const alMes=v=>{const m=/\$?([\d,]+(?:\.\d+)?) ([A-Z]{3})\b/.exec(v.sueldo||'');return m?m[1].replace(/,/g,'')*(PESOS[m[2]]||0):-1};
+const alfa=(a,b)=>a.localeCompare(b,'es',{sensitivity:'base',numeric:true});
+const ORDEN={cierre:porCierre,reciente:(a,b)=>alta(b).localeCompare(alta(a))||porCierre(a,b),sueldo:(a,b)=>alMes(b)-alMes(a)||porCierre(a,b),
+  puesto:(a,b)=>alfa(a.titulo_es||a.titulo,b.titulo_es||b.titulo)||porCierre(a,b),pais:(a,b)=>alfa(a.pais,b.pais)||porCierre(a,b)};
+let orden=mem.leer('orden','cierre');if(!Object.hasOwn(ORDEN,orden))orden='cierre';
+// En Historial las fechas ya pasaron: ahí el cierre se ordena del más reciente al más antiguo.
+const ordenar=l=>l.sort(tab==='historial'&&orden==='cierre'?(a,b)=>cerrada(b).localeCompare(cerrada(a)):ORDEN[orden]);
+const opcionesOrden=()=>Object.entries({cierre:tab==='historial'?'Cierre más reciente':'Cierre más próximo',reciente:'Más recientes',sueldo:'Sueldo más alto',puesto:'Puesto, de la A a la Z',pais:({abiertas:'Embajada',organismos:'Organización'}[ambito()]||'Quién contrata')+', de la A a la Z'}).map(([k,t])=>`<option value="${k}"${k===orden?' selected':''}>${t}</option>`).join('');
 function fuentes(){
   const fila=f=>{
     const n=abiertas.filter(v=>v.fuente===f.clave).length;
@@ -479,7 +502,7 @@ const CAMPOS=['q','pais','area','ciudad','oficina','tipo','grupo'],CASILLAS=['de
 function pintar(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   preparar();const enGuia=tab==='guia',org=tab==='organismos';$('astas').hidden=$('avisos').hidden=enGuia;$('pasos').hidden=!enGuia;$('resumen').textContent=enGuia?'Cuatro pasos para ir de la lista a tu solicitud.':RESUMEN[org?'organismos':'abiertas'];
-  ayudas();$('panel-filtros').hidden=$('vista').hidden=tab==='embajadas'||tab==='guia';$('l-desc').hidden=ambito()==='todas';
+  ayudas();$('panel-filtros').hidden=tab==='embajadas'||tab==='guia';$('l-desc').hidden=ambito()==='todas';
   const activos=CAMPOS.filter(i=>i!=='q'&&$(i).value).length+CASILLAS.filter(i=>$(i).checked).length,abierto=$('panel-filtros').classList.contains('abierto');
   $('mas').textContent=(abierto?'Ocultar filtros':'Filtros')+(activos?` (${activos})`:'');$('mas').setAttribute('aria-expanded',abierto);
   $('limpiar').hidden=!(CAMPOS.some(i=>$(i).value)||CASILLAS.some(i=>$(i).checked));
@@ -489,9 +512,10 @@ function pintar(){
   $('astas').querySelectorAll('.asta').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===elegida));
   let h='';
   if(tab==='embajadas')h=fuentes();else if(tab==='guia')h=guia();
-  else if(EN[tab]){const l=filtrar(abiertas.filter(EN[tab])).sort(porCierre);h=grupo('Ciudad de México',l.filter(v=>v.ciudad==='Ciudad de México'))+grupo('Otras ciudades',l.filter(v=>v.ciudad!=='Ciudad de México'))}
-  else if(tab==='marcadas')for(const[k,t]of Object.entries(ESTADOS))h+=grupo(t,filtrar(D.vacantes.filter(v=>marcas[v.id]===k)).sort(porCierre));
-  else h=grupo('Vacantes cerradas',filtrar(D.vacantes.filter(v=>!v.abierta)).sort((a,b)=>(b.cierre||b.publicada||b.cerrada_el||'').localeCompare(a.cierre||a.publicada||a.cerrada_el||'')));
+  else if(EN[tab]){const l=ordenar(filtrar(abiertas.filter(EN[tab])));h=grupo('Ciudad de México',l.filter(v=>v.ciudad==='Ciudad de México'))+grupo('Otras ciudades',l.filter(v=>v.ciudad!=='Ciudad de México'))}
+  else if(tab==='marcadas')for(const[k,t]of Object.entries(ESTADOS))h+=grupo(t,ordenar(filtrar(D.vacantes.filter(v=>marcas[v.id]===k))));
+  else h=grupo('Vacantes cerradas',ordenar(filtrar(D.vacantes.filter(v=>!v.abierta))));
+  $('barra').hidden=!h||$('panel-filtros').hidden;$('orden').innerHTML=opcionesOrden();
   $('lista').innerHTML=h||`<p class="vacio">${tab==='marcadas'&&$('limpiar').hidden?'Aún no has marcado vacantes. Usa los botones “Me interesa”, “Ya postulé” o “Descartada”.':'Ninguna vacante coincide. Quita un filtro o busca con otra palabra.'}</p>`;
 }
 function avisos(){
@@ -499,6 +523,12 @@ function avisos(){
   if(D.actualizado&&Date.now()-new Date(D.actualizado)>3*36e5)a.push(`La última actualización fue el ${momento(D.actualizado)}. El programa pudo haberse detenido.`);
   $('avisos').innerHTML=a.map(t=>`<p class="aviso">${t}</p>`).join('');
 }
+
+const PASOS=[['Encuentra','Escribe una palabra, usa los filtros o toca una bandera o un pendón.','<path class="l" stroke-width="5" d="m30 30 13 13"/><path d="M20 4a16 16 0 1 1 0 32 16 16 0 0 1 0-32z"/><path class="s" d="M20 9a11 11 0 1 1 0 22 11 11 0 0 1 0-22z"/>'],
+  ['Abre','Presiona el nombre del puesto para ver sus datos y el texto íntegro.','<path d="M8 3h22l10 10v32H8z"/><path class="s" d="M30 3v10h10z"/><path class="f" d="M14 20h20v3H14zm0 7h20v3H14zm0 7h13v3H14z"/>'],
+  ['Marca','Guarda las que te gusten. Las encuentras después en “Mis marcas”.','<path d="m24 3 6.4 13.400L45 18.3 34.4 28.5 37.1 43 24 35.9 10.9 43l2.7-14.500L3 18.300l14.6-1.900z"/><path class="s" d="M24 3v32.900L10.9 43l2.7-14.500L3 18.300l14.6-1.900z"/>'],
+  ['Postula','Hazlo en el sitio de quien contrata. Aquí no se reciben solicitudes.','<path d="M45 4 3 21l13 6z"/><path class="s" d="M45 4 16 27v15l8-9z"/><path d="M45 4 21 30l14 11z"/>']];
+$('pasos').innerHTML=PASOS.map(([t,x,s],i)=>`<li><span class="asta" style="--n:${i}" aria-hidden="true"><span class="bandera pendon paso"><svg viewBox="0 0 48 48">${s}</svg><b>${i+1}</b></span></span><div><h2>${t}</h2><p>${x}</p></div></li>`).join('');
 
 // Marcas en el repositorio privado
 const API=()=>`https://api.github.com/repos/${conexion.repo}/contents/marcas.json`;
@@ -580,6 +610,13 @@ $('lista').onclick=e=>{const b=e.target.closest('[data-ir]');if(b){quitar();tab=
 // En la vacante de ejemplo, cada parte se ilumina junto con su explicación.
 $('lista').addEventListener('pointerover',e=>{const n=e.target.closest('.lectura [data-n]')?.dataset.n;document.querySelectorAll('.lectura [data-n]').forEach(x=>x.classList.toggle('toca',x.dataset.n===n))});
 $('detalle').onclick=e=>{if(e.target===$('detalle')||e.target.closest('.salir'))$('detalle').close();else pulsar(e)};
+// Sin elección propia se sigue el modo del equipo; el botón dice a cuál cambia.
+const equipo=matchMedia('(prefers-color-scheme:dark)'),raiz=document.documentElement;
+const pintarTema=()=>{const o=(raiz.dataset.tema||(equipo.matches?'oscuro':'claro'))==='oscuro';
+  $('tema').innerHTML=(o?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4.2 4.2 7 7m10 10 2.8 2.8m0-15.6L17 7M7 17l-2.8 2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5z"/></svg>')+`<span>Modo ${o?'claro':'oscuro'}</span>`;$('tema').dataset.modo=o?'claro':'oscuro'};
+$('tema').onclick=()=>{raiz.dataset.tema=$('tema').dataset.modo;mem.poner('tema',raiz.dataset.tema);pintarTema()};
+equipo.addEventListener('change',pintarTema);pintarTema();
+$('orden').onchange=e=>{orden=e.target.value;mem.poner('orden',orden);pintar()};
 $('vista').onclick=e=>{const b=e.target.closest('button');if(b){compacta=b.dataset.v==='1';mem.poner('compacta',compacta);pintar()}};
 $('astas').onclick=e=>{const b=e.target.closest('.asta');if(!b)return;const p=b.dataset.p,otra=tab===izadas&&$('pais').value===p;tab=izadas;preparar();$('pais').value=otra?'':p;pintar()};
 // En pantallas táctiles no hay cursor: la "i" se abre y se cierra al tocarla.
